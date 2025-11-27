@@ -19,18 +19,37 @@
         $gender = $_POST['gender'];
 
 
+        $errors = [];
+
+
         if(!preg_match('/^[ぁ-んァ-ヶ一-龠々ーa-zA-Z]+$/u', $name)) {
-        echo '<p>名前は全角ひらがな、全角カタカナ、半角カナ、半角英数字で入力してください。</p>';
-        }elseif(!is_numeric($age) || $age < 0 || $age > 150) {
-        echo '<p>年齢は0から150までの数字で入力してください。</p>';
-        }elseif(!preg_match('/^[0-9\-]+$/', $phone)) {
-        echo '<p>電話番号はハイフンを含む数字で入力してください。</p>';
-        }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        echo '<p>メールアドレスの形式が正しくありません。</p>';
-        }elseif(!preg_match('/^[ぁ-んァ-ヶ一-龠々ーa-zA-Z]+$/u', $address)) {
-        echo '<p>住所は全角ひらがな、全角カタカナ、半角カナ、半角英数字で入力してください。</p>';
-        }else {
-            //入力内容を表示
+            $errors[] ='名前は全角ひらがな、全角カタカナ、半角カナ、半角英数字で入力してください。';
+        }
+        if(!is_numeric($age) || $age < 0 || $age > 150) {
+            $errors[] = '年齢は0から150までの数字で入力してください.';
+        }
+        if(!preg_match('/^[0-9\-]+$/', $phone)) {
+            $errors[] = '電話番号はハイフンを含む数字で入力してください。';
+        }
+        if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'メールアドレスの形式が正しくありません。';
+        }
+        if(!preg_match('/^[ぁ-んァ-ヶ一-龠々ーa-zA-Z]+$/u', $address)) {
+            $errors[] = '住所は全角ひらがな、全角カタカナ、半角カナ、半角英数字で入力してください。';
+        }
+        
+         // ▼ エラーがある場合
+        if (!empty($errors)) {
+            echo "<h2>エラーがあります</h2>";
+            echo "<ul>";
+            foreach($errors as $error){
+                echo "<li>{$error}</li>";
+            }
+            echo "</ul>";
+
+        // ▼ エラーがない場合
+        } else {
+        //入力内容を表示
             echo '<p>名前: ' . $name . '</p>';
             echo '<p>年齢: ' . $age . '</p>';
             echo '<p>電話番号: ' . $phone . '</p>';
