@@ -10,22 +10,22 @@
     <main>
         <form action="conform.php" method="POST">
             <label for="name">名前:</label>
-            <input type="text" id="name" name="name" rows="1" cols="50"><br><br>
+            <input type="text" id="name" name="name" ><br><br>
 
             <label for="age">年齢:</label>
-            <input type="number" id="age" name="age" rows="1" cols="50"><br><br>
+            <input type="number" id="age" name="age" ><br><br>
         
             <label for="phone">電話番号:</label>
-            <input type="text" id="phone" name="phone" rows="1" cols="50"><br><br>
+            <input type="text" id="phone" name="phone" ><br><br>
         
             <label for="email">メールアドレス:</label>
-            <input type="text" id="email" name="email" rows="1" cols="50"><br><br>
+            <input type="text" id="email" name="email" ><br><br>
         
             <label for="address">住所:</label>
-            <input type="text" id="address" name="address" rows="1" cols="50"><br><br>
+            <input type="text" id="address" name="address" ><br><br>
 
             <label for="question">質問:</label>
-            <input type="text" id="question" name="question" rows="1" cols="50"><br><br>
+            <input type="text" id="question" name="question"><br><br>
         
             <label class="td-title" for="gender">性別:</label>
                 <select id="gender" name="gender">
